@@ -1,5 +1,6 @@
 #!/bin/bash
-set -euo pipefail
+set -eu
+set -o pipefail 2>/dev/null || true
 
 LOG_FILE=${LOG_FILE:-"monitor.log"}
 CPU_THRESHOLD=${CPU_THRESHOLD:-85}
