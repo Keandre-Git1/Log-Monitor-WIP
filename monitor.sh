@@ -16,6 +16,16 @@ log_line() {
 	printf '%s\n' "$line" | tee -a "$LOG_FILE" >/dev/null
 }
 
+ensure_linux() {
+	local kernel
+	kernel=$(uname -s 2>/dev/null || true)
+	if [[ "$kernel" != "Linux" ]]; then
+		printf 'ERROR: This script must be run on Linux/WSL (detected: %s).\n' "${kernel:-unknown}" >&2
+		printf 'Tip: run via WSL, e.g. `wsl bash monitor.sh --self-test`\n' >&2
+		exit 1
+	fi
+}
+
 require_file() {
 	local path="$1"
 	if [[ ! -r "$path" ]]; then
@@ -151,9 +161,11 @@ fi
 
 if [[ "${1:-}" == "--self-test" ]]; then
 	shift
+	ensure_linux
 	self_test
 	exit 0
 fi
 
+ensure_linux
 main "$@"
 

@@ -7,9 +7,13 @@ Run on Linux (or WSL):
 
 Example in WSL (if the repo is on C:):
 
-cd /mnt/c/Users/PC/Music/Projekt
+cd /The/location/of/the/Script/
 
 bash monitor.sh
+
+From Windows PowerShell you can also run it through WSL:
+
+wsl bash monitor.sh
 
 Quick verification (writes a SELFTEST line to the log):
 
