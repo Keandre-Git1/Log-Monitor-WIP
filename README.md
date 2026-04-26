@@ -7,7 +7,7 @@ Run on Linux (or WSL):
 
 Example in WSL (if the repo is on C:):
 
-cd /The/location/of/the/Script/
+cd /The/location/of/the/Script/ /mnt/c/Users/PC/Music/Projekt
 
 bash monitor.sh
 
