@@ -5,9 +5,15 @@ Logs results with timestamps and alerts when usage exceeds thresholds.
 ## How to run
 Run on Linux (or WSL):
 
+Example in WSL (if the repo is on C:):
+
+cd /mnt/c/Users/PC/Music/Projekt
+
 bash monitor.sh
 
 Output is appended to `monitor.log` in the current directory.
+
+If you see `/bin/bash^M` or `bash\r` errors, your file has Windows line endings (CRLF). Convert it to LF (e.g. `dos2unix monitor.sh`).
 
 ### Thresholds
 Default thresholds are:
