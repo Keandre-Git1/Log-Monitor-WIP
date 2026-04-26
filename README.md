@@ -11,6 +11,10 @@ cd /mnt/c/Users/PC/Music/Projekt
 
 bash monitor.sh
 
+Quick verification (writes a SELFTEST line to the log):
+
+bash monitor.sh --self-test
+
 Output is appended to `monitor.log` in the current directory.
 
 If you see `/bin/bash^M` or `bash\r` errors, your file has Windows line endings (CRLF). Convert it to LF (e.g. `dos2unix monitor.sh`).
