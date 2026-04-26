@@ -14,3 +14,12 @@ log_line() {
 	local line="$1"
 	printf '%s\n' "$line" | tee -a "$LOG_FILE" >/dev/null
 }
+
+require_file() {
+	local path="$1"
+	if [[ ! -r "$path" ]]; then
+		printf 'ERROR: Required file not readable: %s\n' "$path" >&2
+		exit 1
+	fi
+}
+
